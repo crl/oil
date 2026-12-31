@@ -1,0 +1,27 @@
+{
+  "name": "windsong-meadow",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "proof": "node scripts/proof.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "film": "node scripts/film.mjs",
+    "chapters": "node scripts/chapters.mjs",
+    "compare": "node scripts/comparison.mjs",
+    "review": "node scripts/review.mjs",
+    "review:check": "node scripts/check-review.mjs",
+    "motion": "node scripts/motion.mjs",
+    "package": "python3 scripts/package.py",
+    "reel": "node scripts/reel.mjs",
+    "avatar": "node scripts/export.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.64.0"
+  }
+}

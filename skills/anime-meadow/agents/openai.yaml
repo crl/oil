@@ -1,0 +1,4 @@
+interface:
+  display_name: "动漫角色与原野"
+  short_description: "用 Three.js 制作带骨骼的动漫角色、程序化草地和代码显形动画"
+  default_prompt: "用 $anime-meadow 根据角色三视图制作可以旋转查看、回放施法的三维场景。"

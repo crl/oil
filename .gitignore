@@ -1,0 +1,33 @@
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Local renders, scratch projects and reference frames
+/work/
+
+# Large videos and the portable project are distributed on GitHub Releases.
+# Keep only the model, review interface, previews and reports in Git.
+/outputs/*
+!/outputs/Miguo.glb
+!/outputs/Miguo-Shots.jpg
+!/outputs/anime-meadow.zip
+!/outputs/avatar-front.png
+!/outputs/avatar-profile.png
+!/outputs/avatar-back.png
+!/outputs/逐镜对照.html
+!/outputs/镜头时间表.csv
+!/outputs/film/
+/outputs/film/*
+!/outputs/film/all.jpg
+!/outputs/film/chapters.ffmeta
+!/outputs/film/chapter-check.csv
+!/outputs/film/luma.csv
+!/outputs/film/shot-report.csv

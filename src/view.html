@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#153d38">
+<title>米果与风之原野 · 全流程</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<canvas id="view" aria-label="风之原野，可拖动视角的三维草地"></canvas>
+<div id="loading" aria-live="polite"><span></span>正在搭建米果的草原</div>
+<audio id="score" muted preload="auto" src="data:audio/mp4;base64,<!--AUDIO-->"></audio>
+<section id="cinema" aria-label="全流程播放器" hidden>
+  <div id="filmbar">
+    <div id="scrub">
+      <div class="track"><div id="progress"></div><div id="divisions"></div></div>
+      <input id="seek" type="range" min="0" max="3398" value="0" step="1" aria-label="全片进度">
+      <div id="tip" hidden></div>
+    </div>
+    <div id="tools">
+      <div class="sides">
+        <button id="toggle" aria-label="暂停" title="播放或暂停（空格）"><svg viewBox="0 0 24 24"><path d="M8 5V19 M16 5V19" stroke-width="4"/></svg></button>
+        <button id="sound" aria-label="开启原声" title="开启原声（M）"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="muteIcon" d="m16 9 5 6m0-6-5 6"/><path class="audioIcon" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+        <span id="timing"><span id="elapsed">00:00</span><span class="divider">/</span>00:56.65</span>
+        <i></i>
+        <button id="chapters" aria-expanded="false" aria-controls="chapList"><span id="sectionNo"></span><span id="part"></span><svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></svg></button>
+      </div>
+      <div class="sides">
+        <div id="stepping">
+          <button id="previous" aria-label="上一帧" title="上一帧（,）"><svg viewBox="0 0 24 24"><path d="M6 5v14m12 0L9 12l9-7z"/></svg></button>
+          <span id="counter"></span>
+          <button id="next" aria-label="下一帧" title="下一帧（.）"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
+        </div>
+        <button id="speed" title="播放速度">1×</button>
+        <button id="saveFrame" aria-label="保存当前帧" title="保存当前帧"><svg viewBox="0 0 24 24"><path d="M9 4h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2h3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+        <button id="expand" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></svg></button>
+        <button id="free">进入互动<svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div id="chapList" hidden><div class="listHeader"><strong>全流程</strong><span>08 章</span></div><div id="chapterItems"></div></div>
+    <span id="filmMessage" role="status"></span>
+  </div>
+</section>
+<div id="hud" class="cinema">
+  <header><div class="title">
+    <svg class="crest" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="1.5" stroke-dasharray="29 8.7" stroke-dashoffset="-4"/>
+    <path d="M32 0Q34 30 60 32Q34 34 32 64Q30 34 4 32Q30 30 32 0Z" fill="currentColor"/>
+    <path d="M11 11L26 22L22 26ZM53 11L38 22L42 26ZM11 53L26 42L22 38ZM53 53L38 42L42 38Z" fill="currentColor"/></svg>
+    <div><h1>米果与风之原野</h1><span>MIGUO &nbsp; ✦ &nbsp; WINDSONG</span></div>
+  </div>
+  <nav>
+    <button id="photo" title="保存画面" aria-label="保存画面"><svg viewBox="0 0 24 24"><path d="M9 4h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2h3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+    <button id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></svg></button>
+  </nav></header>
+  <aside hidden id="lab">
+    <div class="intro"><b>代码视图</b><button id="close" aria-label="关闭代码视图">×</button></div>
+    <div id="tabs"><button data-tab="0">米果</button><button data-tab="1">草地</button><button data-tab="2">星光</button></div>
+    <pre id="excerpt"></pre><p id="caption"></p>
+    <div class="row"><label id="param" for="tweak"></label><output></output></div>
+    <input id="tweak" type="range" min="0" max="100">
+  </aside>
+  <div id="toast" role="status"></div>
+  <footer><div class="hints"><span class="keys">W A S D</span> 移动<span class="space"></span>拖动旋转 · 滚轮缩放</div>
+  <div class="actions">
+    <button id="movie" title="观看完整制作过程"><svg viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg>完整流程</button>
+    <button id="cast"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3Q11 12 19 13Q11 14 10 23Q9 14 1 13Q9 12 10 3ZM19 1Q19 5 23 6Q19 7 19 11Q18 7 15 6Q18 5 19 1Z"/></svg>重施魔法</button>
+    <button id="code" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>代码视图</button>
+  </div>
+  <button id="reset" aria-label="回到起点" title="回到起点"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v4M2 12h4m6 6v4m6-10h4"/><circle cx="12" cy="12" r="1"/></svg></button>
+  </footer>
+</div>
+<script>/*BUNDLE*/</script>
+</body>
+</html>

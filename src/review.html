@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>米果与风之原野 · 逐镜对照</title>
+<style>
+:root{--fg:#f4f1df;--soft:#adb9b0;--mint:#b9e8c3;--gold:#ffd894;--dark:#101816;--line:#34413b;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--fg);background:#0e1412;margin:0}
+main{max-width:1820px;margin:auto;padding:clamp(12px,2.32vw,38px)}
+header,.row,nav,.transport,.sides,.tabs,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:20px}header span{color:var(--soft);letter-spacing:.08em}
+h1{font-size:clamp(20px,2.1vw,30px);line-height:1.15;margin:0;font-weight:620}
+h1 b{font-weight:440;color:var(--soft);font-size:.69em;margin-left:16px}
+header .id{display:flex;align-items:center;gap:13px}
+.mark{background:var(--mint);height:32px;width:15px;border-radius:100% 0 100% 0;transform:rotate(12deg);position:relative;margin-right:7px}
+.mark:after{content:"";position:absolute;inset:6px -9px -1px 14px;background:var(--gold);border-radius:0 90% 0 90%;transform:rotate(27deg)}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:23px;align-items:start}
+section,aside{min-width:0}aside{border-left:1px solid var(--line);padding-left:16px}
+nav{justify-content:space-between;margin-bottom:13px;min-height:34px}
+button,a,input,select{font:inherit}
+button,a,select{color:var(--fg);background:#202e28;border:1px solid transparent;border-radius:7px;padding:8px 13px;cursor:pointer;text-decoration:none;min-height:35px;text-align:center;white-space:nowrap}
+button:hover,a:hover,select:hover{background:#314139}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button[disabled]{opacity:.44;cursor:default}
+.tabs{gap:1px;padding:3px;border:1px solid var(--line);border-radius:9px}
+.tabs button{background:transparent;padding:5px 12px;min-height:31px;color:var(--soft)}
+.tabs button[aria-pressed=true]{background:#2e4436;color:var(--mint)}
+.legend{font-size:13px;color:var(--soft);gap:18px}
+.legend i{font-style:normal}.legend i:before{content:'';display:inline-block;background:var(--mint);width:8px;height:8px;border-radius:50%;margin-right:6px}.legend i+i:before{background:var(--gold)}
+#picture{display:grid;place-items:center;position:relative;background:#070908;overflow:hidden;border-radius:7px;isolation:isolate}
+#surface{display:block;width:100%;height:auto;max-height:64vh;object-fit:contain}
+#picture.single{max-width:min(100%,113.777vh);margin:auto}
+#picture.wipe canvas{cursor:ew-resize;touch-action:none}
+video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#failure{padding:12px;color:var(--gold);background:#231d19;border:1px solid #5e4833;margin:6px 0 10px;border-radius:7px}
+#failure[hidden],#adjust[hidden]{display:none}
+#adjust{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px;max-width:540px;margin:15px auto 0}
+#adjust label{min-width:58px}input{accent-color:var(--mint);cursor:pointer;margin:0;min-width:0}input[type=range]{width:100%;height:26px;display:block}
+.timeline{margin:18px 0 10px}#rail{position:relative;margin:0 8px;height:6px;pointer-events:none}#rail i{position:absolute;top:-6px;height:6px;width:1px;background:var(--soft)}
+.transport{justify-content:space-between;gap:8px}.transport .sides{gap:6px}#play{background:var(--mint);color:#162419;border-color:var(--mint);font-weight:630;min-width:72px}
+output,.clock{font-family:var(--mono);color:var(--soft);font-size:12px;font-variant-numeric:tabular-nums}#frame{margin-left:6px}
+#pos{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:23px 0 4px;padding-top:20px;border-top:1px solid var(--line)}
+#current{font-size:21px;font-weight:600}#num{font-family:var(--mono);color:var(--mint);font-size:21px}
+#bounds{color:var(--soft);font-size:13px}#hint{color:#92a49a;font-size:13px;margin-top:11px}
+h2{font-size:15px;font-weight:520;margin:0;display:flex;align-items:center;justify-content:space-between;height:40px}
+#directory{max-height:calc(100vh - 152px);overflow:auto;scrollbar-width:thin;scrollbar-color:#3e5346 transparent;padding:2px 5px 18px 0}
+#directory h3{font-size:13px;line-height:2;color:#b7c9b9;font-weight:540;margin:12px 0 6px}
+#directory h3:first-child{margin-top:2px}
+#directory button{display:grid;grid-template-columns:25px 1fr max-content;width:100%;align-items:center;color:#c3cdc6;text-align:left;gap:5px;padding:6px 8px;background:none;min-height:35px;font-size:13px}
+#directory button:hover{background:#1a2723}
+#directory button[aria-current=true]{background:#2b4035;color:var(--mint);font-weight:550}
+#directory em{font:11px var(--mono);font-style:normal;color:#8f9d92;padding-top:1px}
+#directory button[aria-current=true] em{color:var(--mint)}
+#loop[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+@media(max-width:1020px){.viewer{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line);padding:12px 0}#directory{max-height:326px;display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}#directory h3{grid-column:1/-1}}
+@media(max-width:615px){main{padding:14px 12px 26px}header{margin-bottom:13px;gap:12px}header .row{display:none}header .id{gap:9px}h1 b{margin-left:10px}.mark{height:25px;width:11px}.mark:after{inset:6px -8px 0 11px}
+nav{gap:9px;margin-bottom:10px}.tabs{width:100%;justify-content:space-between}.tabs button{padding:5px 10px;flex:1}
+.legend{font-size:12px}button,a,select{padding:7px 10px}#frame{font-size:11px}#directory{display:block}.transport{justify-content:flex-start}#pos{gap:9px;margin-top:16px;padding-top:14px}
+#current,#num{font-size:17px}#hint{display:none}#bounds{font-size:12px}#play{min-width:61px}#surface{max-height:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="id"><i class="mark"></i><h1>米果与风之原野<b>逐镜对照</b></h1></div>
+<div class="row"><span>60 FPS · 00:56.65</span><a href="Miguo-Full-Process.mp4" target="_blank">看米果全片 ↗</a></div>
+</header>
+<div class="viewer">
+<section>
+<nav>
+<div class="tabs" aria-label="画面对照方式">
+<button data-mode="pair" aria-pressed="true">并排</button><button data-mode="wipe">滑动</button><button data-mode="mix">叠化</button><button data-mode="source">原片</button><button data-mode="miguo">米果</button>
+</div>
+<div class="legend"><i>参考原片</i><i>米果复刻</i></div>
+</nav>
+<div id="failure" hidden>请把 Miguo-Comparison.mp4 和此页面放在同一目录，或在这里选择对照视频。 <input type="file" accept="video/mp4" id="pick"></div>
+<div id="picture">
+<video id="film" src="Miguo-Comparison.mp4" preload="auto" playsinline muted></video>
+<canvas width="1920" height="540" id="surface" aria-label="同步对照画面"></canvas>
+</div>
+<div id="adjust" hidden><label for="balance">左右分界</label><input type="range" min="0" max="100" value="50" id="balance"><output id="percent">50%</output></div>
+<div class="timeline"><input id="seek" type="range" value="0" min="0" step="1" aria-label="画面帧号"><div id="rail"></div></div>
+<div class="transport">
+<div class="sides"><button id="play">播放</button><button id="prev" aria-label="上一帧" title="上一帧">−1 帧</button><button id="next" aria-label="下一帧" title="下一帧">+1 帧</button><output id="frame"></output></div>
+<div class="sides"><button id="loop" aria-pressed="false">单镜循环</button><select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button id="sound">开原声</button></div>
+</div>
+<div id="pos"><span id="num"></span><span id="current"></span><span id="bounds"></span></div>
+<div id="hint">空格播放或暂停　← → 逐帧　[ ] 切换镜头　数字 1 到 8 跳到章节</div>
+</section>
+<aside><h2>镜头目录<span class="clock">56 个节点</span></h2><div id="directory"></div></aside>
+</div>
+</main>
+<script>
+const {frames,rate,shots,chapters}=/*TIMELINE*/
+const $=id=>document.getElementById(id),film=$('film'),page=$('picture'),canvas=$('surface'),c=canvas.getContext('2d',{alpha:false}),seek=$('seek')
+const pad=(x,n=2)=>String(x).padStart(n,'0')
+const fmt=f=>'00:'+pad(Math.floor(f/rate))+'.'+pad(Math.round((f%rate)*100/rate))
+const clamp=f=>Math.min(frames-1,Math.max(0,Math.round(f)))
+const title=$('current')
+let frame=0,shot=-1,mode='pair',loop=false,alpha=.5,drag=false,resume=false,desired=0
+const dir=$('directory'),buttons=[],controls=[...document.querySelectorAll('button[data-mode]')]
+const upper=i=>shots[i+1]?.[0]??frames
+seek.max=frames-1
+shots.forEach(([f,name],i)=>{
+  const ch=chapters.findIndex(t=>t[0]===f)
+  if(ch>=0){
+    const h=document.createElement('h3');h.textContent=pad(ch+1)+'　'+chapters[ch][1]
+    dir.append(h)
+    const tick=document.createElement('i');tick.style.left=100*f/(frames-1)+'%';$('rail').append(tick)
+  }
+  const b=document.createElement('button')
+  b.innerHTML='<em>'+pad(i+1)+'</em><span>'+name+'</span><em>'+fmt(f).slice(3)+'</em>'
+  b.onclick=()=>jump(f)
+  dir.append(b);buttons.push(b)
+})
+function ui(f){
+  frame=clamp(f)
+  const i=shots.findLastIndex(s=>s[0]<=frame)
+  if(!drag)seek.value=frame
+  $('frame').textContent=fmt(frame)+'　'+pad(frame+1,4)+' / '+frames
+  $('prev').disabled=frame===0;$('next').disabled=frame===frames-1
+  if(shot===i)return
+  shot=i
+  title.textContent=shots[i][1]
+  $('num').textContent=pad(i+1)
+  $('bounds').textContent='第 '+(shots[i][0]+1)+' 至 '+upper(i)+' 帧  ·  '+((upper(i)-shots[i][0])/rate).toFixed(2)+' 秒'
+  buttons.forEach((b,j)=>b.setAttribute('aria-current',String(i===j)))
+  const a=buttons[i].getBoundingClientRect(),d=dir.getBoundingClientRect()
+  if(a.top<d.top||a.bottom>d.bottom)dir.scrollTop+=a.top-d.top-dir.clientHeight*.36
+}
+function draw(){
+  if(film.readyState<2)return
+  const pair=mode==='pair',w=pair?1920:960
+  if(canvas.width!==w)canvas.width=w
+  c.globalAlpha=1
+  if(pair){c.drawImage(film,0,70,1920,540,0,0,1920,540);return}
+  c.drawImage(film,mode==='miguo'?960:0,70,960,540,0,0,960,540)
+  if(mode==='wipe'){
+    const x=Math.round(960*alpha)
+    if(x<960)c.drawImage(film,960+x,70,960-x,540,x,0,960-x,540)
+    c.fillStyle='#ffdaa0';c.fillRect(x-1,0,2,540)
+    c.beginPath();c.arc(x,270,13,0,Math.PI*2);c.fill()
+    c.strokeStyle='#20392d';c.lineWidth=2;c.beginPath()
+    for(const d of [-1,1]){c.moveTo(x+3*d,266);c.lineTo(x+7*d,270);c.lineTo(x+3*d,274)}
+    c.stroke()
+  }
+  if(mode==='mix'){c.globalAlpha=alpha;c.drawImage(film,960,70,960,540,0,0,960,540);c.globalAlpha=1}
+}
+function jump(f,pause=true){
+  if(pause)film.pause()
+  desired=clamp(f);ui(desired)
+  film.currentTime=(desired+.18)/rate
+}
+function toggle(){
+  if(!film.paused){film.pause();return}
+  if(frame===frames-1)jump(0)
+  film.play().catch(showError)
+}
+function present(t){
+  if(film.paused||film.seeking)return
+  const f=clamp(Math.floor(t*rate+.002))
+  if(loop&&f>=upper(shot)){jump(shots[shot][0],false);return}
+  ui(f);draw()
+}
+function onFrame(now,m){
+  present(m?m.mediaTime:film.currentTime)
+  if(film.requestVideoFrameCallback)film.requestVideoFrameCallback(onFrame)
+  else requestAnimationFrame(onFrame)
+}
+function showError(){$('failure').hidden=false}
+film.addEventListener('error',showError)
+if(film.error)showError()
+$('pick').onchange=e=>{const f=e.target.files[0];if(f){film.src=URL.createObjectURL(f);film.load()}}
+film.addEventListener('loadeddata',()=>{
+  if(film.videoWidth!==1920||film.videoHeight!==610){showError();return}
+  $('failure').hidden=true
+  const start=Number(new URLSearchParams(location.search).get('t'))
+  jump(Number.isFinite(start)?start*rate:0);draw()
+})
+film.onseeked=()=>{if(film.paused)ui(desired);draw()}
+film.onplay=()=>$('play').textContent='暂停'
+film.onpause=()=>$('play').textContent='播放'
+film.onended=()=>{if(loop){jump(shots[shot][0]);toggle()}else{ui(frames-1);draw()}}
+$('play').onclick=toggle;$('prev').onclick=()=>jump(frame-1);$('next').onclick=()=>jump(frame+1)
+$('speed').onchange=()=>film.playbackRate=+$('speed').value
+$('sound').onclick=()=>{film.muted=!film.muted;$('sound').textContent=film.muted?'开原声':'静音'}
+$('loop').onclick=()=>{loop=!loop;$('loop').setAttribute('aria-pressed',String(loop));if(loop){jump(shots[shot][0]);toggle()}}
+seek.onpointerdown=e=>{resume=!film.paused;film.pause();drag=true;seek.setPointerCapture(e.pointerId)}
+seek.oninput=()=>jump(+seek.value)
+seek.onlostpointercapture=()=>{drag=false;if(resume&&film.paused)toggle()}
+controls.forEach(b=>b.onclick=()=>{
+  mode=b.dataset.mode;controls.forEach(k=>k.setAttribute('aria-pressed',String(k===b)))
+  $('adjust').hidden=mode!=='wipe'&&mode!=='mix'
+  page.className=(mode==='pair'?'':'single ') + mode
+  $('adjust').querySelector('label').textContent=mode==='mix'?'米果占比':'左右分界'
+  draw()
+})
+$('balance').oninput=()=>{alpha=+$('balance').value*.01;$('percent').textContent=Math.round(100*alpha)+'%';draw()}
+function move(e){
+  const r=canvas.getBoundingClientRect()
+  $('balance').value=(e.clientX-r.left)/r.width*100;$('balance').oninput()
+}
+canvas.onpointerdown=e=>{if(mode==='wipe'){canvas.setPointerCapture(e.pointerId);move(e)}else toggle()}
+canvas.onpointermove=e=>{if(mode==='wipe'&&canvas.hasPointerCapture(e.pointerId))move(e)}
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='SELECT')return
+  if(e.code==='Space'){if(e.target.matches('button:focus-visible'))return;toggle()}
+  else if(e.code==='ArrowLeft'||e.code==='Comma')jump(frame-1)
+  else if(e.code==='ArrowRight'||e.code==='Period')jump(frame+1)
+  else if(e.code==='BracketLeft')jump(shots[Math.max(0,shot-1)][0])
+  else if(e.code==='BracketRight')jump(shots[Math.min(shots.length-1,shot+1)][0])
+  else if(/^Digit[1-8]$/.test(e.code))jump(chapters[Number(e.code.slice(-1))-1][0])
+  else return
+  e.preventDefault()
+})
+ui(0);onFrame()
+</script>
+</body>
+</html>
